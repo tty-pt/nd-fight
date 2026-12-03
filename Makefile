@@ -6,9 +6,10 @@ FOLDER := nd
 
 
 # macOS ld rejects undefined symbols in shared libs, but WARN needs
-# qsyslog: an engine-provided function pointer resolved at dlopen (Linux
+# stllog: an engine-provided function pointer resolved at dlopen (Linux
 # allows this by default). dynamic_lookup is the Darwin equivalent.
 LDFLAGS-libnd-fight-Darwin += -undefined dynamic_lookup
-add-prefix := ../axil-nd ../nd-region ../nd-session ../nd-world ../nd-view ../nd-obj ../nd-speech ../nd-mcp
+LDLIBS-libnd-fight-Windows := -lstele
+LDFLAGS-libnd-fight-Windows := -Wl,--export-all-symbols
 
--include ./../mk/include.mk
+-include ttypt/include.mk
